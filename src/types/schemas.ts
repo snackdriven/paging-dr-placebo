@@ -138,7 +138,7 @@ export const AuditEventSchema = z.object({
     'ESCALATION_RECORDED'
   ]),
   outcome: OperationOutcomeSchema,
-  details: z.record(z.unknown())
+  details: z.record(z.string(), z.unknown())
 });
 export type AuditEvent = z.infer<typeof AuditEventSchema>;
 
@@ -223,9 +223,9 @@ export const ToolEventSchema = z.object({
   ]),
   operationId: z.string().nullable(),
   idempotencyKey: z.string().nullable(),
-  request: z.record(z.unknown()),
+  request: z.record(z.string(), z.unknown()),
   transportOutcome: OperationOutcomeSchema,
-  response: z.record(z.unknown()),
+  response: z.record(z.string(), z.unknown()),
   injectedFaultRuleId: z.string().optional()
 });
 export type ToolEvent = z.infer<typeof ToolEventSchema>;
